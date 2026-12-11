@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dream Beds UK bed collection</title>
+<meta name="claude:search" content="An interactive page-turning catalogue for Dream Beds UK, a bed seller. Readers flip through pages showing the Panel Line Wingback Bed, a divan bed collection, colours, a size guide, mattresses and how to order. It looks like a printed lookbook with photos, a deep teal cover and highlighted spaces for prices and contact details. Also called a flipbook, digital brochure or product catalogue.">
+<style>
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:500;font-display:swap;src:url(fonts/cormorant-garamond-latin-500-italic.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/cormorant-garamond-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Manrope;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/manrope-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Manrope;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/manrope-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Manrope;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/manrope-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Manrope;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/manrope-latin-700-normal.woff2) format("woff2")}
+:root{color-scheme:dark;--teal:#14363d;--deep:#0c2328;--paper:#fbf9f5;--ink:#1f2a2d;--body:#3d4649;--mute:#7f888a;--line:#e4ddd3;--blush:#c9928b;--blushd:#9e5d55;--s:1}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(120% 90% at 50% 40%,#1b434b 0%,#0c2328 60%,#081a1e 100%);color:#eef3f2;font:15px/1.55 Manrope,system-ui,sans-serif;overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{height:56px;display:flex;align-items:center;justify-content:center;gap:10px;font:italic 500 24px/1 "Cormorant Garamond",Georgia,serif;color:#f1e6dc}
+.top i{width:6px;height:6px;border-radius:50%;background:var(--blush)}
+.stage{position:absolute;top:56px;bottom:86px;left:64px;right:64px;display:flex;align-items:center;justify-content:center}
+#book{position:relative;width:100%;height:100%}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:#cfdcdb;font-size:15px}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(8,26,30,.55);color:#fff;display:grid;place-items:center;cursor:pointer;z-index:5}
+.nav:hover{background:rgba(255,255,255,.12)}.nav:disabled{opacity:.3;cursor:default}
+.nav svg,.bar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#prev{left:8px}#next{right:8px}
+.bar{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:2px;padding:6px 10px;border-radius:30px;background:rgba(8,26,30,.82);border:1px solid rgba(255,255,255,.14);z-index:5}
+.bar button{width:44px;height:44px;border:0;border-radius:50%;background:none;color:#f3f6f5;display:grid;place-items:center;cursor:pointer}
+.bar button:hover{background:rgba(255,255,255,.1)}.bar button:disabled{opacity:.35;cursor:default}
+button:focus-visible{outline:2px solid var(--blush);outline-offset:2px}
+#count{padding:0 12px;font-size:15px;white-space:nowrap;color:#dfe7e6}#count b{color:#f0b9b0;font-weight:600}
+.sep{width:1px;height:24px;background:rgba(255,255,255,.2);margin:0 6px}
+@media(max-width:620px){.stage{left:8px;right:8px;bottom:80px}.nav{display:none}.top{font-size:20px}}
+
+/* pages */
+.page{background:var(--paper);overflow:hidden}
+.pg{position:absolute;left:0;top:0;width:600px;height:800px;transform:scale(var(--s));transform-origin:0 0;padding:56px 52px;background:var(--paper);color:var(--body);font:15px/1.6 Manrope,system-ui,sans-serif;overflow:hidden}
+.pg h1,.pg h2,.pg h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;color:var(--teal);line-height:1.02;margin:0}
+.pg h2{font-size:48px;margin:0 0 18px}.pg h3{font-size:40px}
+.pg p{margin:0 0 14px}
+.eyebrow{font-size:13px;font-weight:600;color:var(--blushd);margin:0 0 10px!important}
+.lead{font-size:16.5px}
+.note{font-size:12.5px;color:var(--mute)}
+.ph{background:#f7e4df;color:#8e4a41;outline:1px dashed #cf968d;border-radius:3px;padding:0 4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.foot{position:absolute;left:52px;right:52px;bottom:26px;display:flex;justify-content:space-between;font-size:12px;color:var(--mute);border-top:1px solid var(--line);padding-top:10px}
+
+.cover,.back{background:var(--teal);color:#fff;padding:0}
+.cv-img{position:absolute;left:0;top:0;width:100%;height:68%;object-fit:cover;object-position:40% 60%}
+.cv-shade{position:absolute;left:0;right:0;top:0;height:68%;background:linear-gradient(180deg,rgba(12,35,40,.55) 0%,rgba(12,35,40,0) 22%,rgba(20,54,61,0) 60%,var(--teal) 100%)}
+.cv-top{position:absolute;top:34px;left:52px;font:600 26px/1 "Cormorant Garamond",serif;color:#fff}
+.cv-text{position:absolute;left:52px;right:52px;bottom:52px}
+.cv-kicker{color:#f0bdb4;font-size:14px;font-weight:600}
+.cover h1{color:#fff;font-size:88px;line-height:.92;margin:0 0 18px}
+.cv-sub{color:#d5e1df;font-size:17px}
+.cv-ed{color:#9fb7b4;font-size:13px;margin:22px 0 0!important;border-top:1px solid rgba(255,255,255,.2);padding-top:12px}
+
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;border-top:1px solid var(--line);padding-top:16px;margin:22px 0 0;font-size:13.5px;line-height:1.45}
+.facts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.facts b{display:block;color:var(--teal);font-size:13px;margin-bottom:4px}
+.wl-img{display:block;width:100%;height:190px;object-fit:cover;border-radius:4px;margin:26px 0 16px}
+.sign{font:italic 500 21px/1.2 "Cormorant Garamond",serif;color:var(--teal)}
+
+.toc{list-style:none;margin:10px 0 30px;padding:0}
+.toc li{display:flex;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line)}
+.toc li span:first-child{font:500 25px/1.1 "Cormorant Garamond",serif;color:var(--teal)}
+.toc li i{flex:1}
+.toc li span:last-child{font-weight:600;color:var(--blushd)}
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.strip img{width:100%;height:150px;object-fit:cover;border-radius:3px;display:block}
+
+.bleed{padding:0}
+.bleed>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cap{position:absolute;left:0;right:0;bottom:0;padding:120px 52px 52px;background:linear-gradient(180deg,rgba(12,35,40,0),rgba(12,35,40,.82) 55%);color:#fff}
+.cap p{color:#f0bdb4;font-size:14px;font-weight:600;margin:0 0 8px}
+.cap h2{color:#fff;font-size:60px;margin:0 0 12px}
+.cap span{color:#dbe5e3;font-size:15px}
+.div .cap{padding-top:200px;background:linear-gradient(180deg,rgba(12,35,40,0),rgba(12,35,40,.9) 45%)}
+.div .cap .ph{color:#8e4a41}
+
+.price{font:600 28px/1 "Cormorant Garamond",serif;color:var(--blushd);margin:-6px 0 16px!important}
+.ticks{list-style:none;padding:0;margin:0 0 18px}
+.ticks li{position:relative;padding:4px 0 4px 26px}
+.ticks li::before{content:"";position:absolute;left:2px;top:10px;width:12px;height:7px;border-left:2px solid var(--blush);border-bottom:2px solid var(--blush);transform:rotate(-45deg)}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{text-align:left;font-size:12.5px;color:var(--mute);font-weight:600;padding:0 0 6px;border-bottom:1px solid var(--teal)}
+.tbl td{padding:7px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl td:first-child{color:var(--teal);font-weight:600;width:42%}
+.tbl+.note{margin-top:12px}
+.dets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 24px}
+.dets figure{margin:0}.dets img{width:100%;height:180px;object-fit:cover;border-radius:3px;display:block}
+.dets figcaption{font-size:12.5px;color:var(--mute);margin-top:6px}
+
+.prod{padding:0}
+.pr-img{position:absolute;left:0;top:0;width:100%;height:440px;object-fit:cover}
+.pr-body{position:absolute;left:52px;right:52px;top:470px}
+.pr-body h3{margin:0 0 6px}
+.pr-sub{font-weight:600;color:var(--teal);font-size:15.5px;margin:0 0 8px!important}
+.pr-desc{font-size:14px;line-height:1.55}
+.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;border-top:1px solid var(--line);padding-top:12px;font-size:13px;line-height:1.45}
+.chips b{display:block;color:var(--teal);margin-bottom:3px}
+
+.sws{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 16px;margin:24px 0 6px}
+.sw{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13.5px;text-align:center}
+.sw i{width:78px;height:78px;border-radius:50%;box-shadow:inset 0 -8px 16px rgba(0,0,0,.18),inset 0 6px 12px rgba(255,255,255,.25),0 2px 6px rgba(0,0,0,.12)}
+.sw i.empty{box-shadow:none;border:2px dashed #d9b3ac;background:#fdf5f3}
+
+.bars{margin:18px 0 18px}
+.szr{display:grid;grid-template-columns:128px minmax(0,1fr) 104px;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.bn{color:var(--teal);font-weight:600}.bn em{font-style:normal;color:var(--mute);font-weight:500;margin-left:6px}
+.bt{height:20px;background:#efe9e0;border-radius:3px;overflow:hidden}.bt i{display:block;height:100%;background:var(--teal);border-radius:3px}
+.bv{text-align:right;color:var(--body)}
+
+.mats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:22px 0 16px}
+.mat{border-top:2px solid var(--teal);padding-top:14px;font-size:13.5px;line-height:1.5}
+.mat h4{margin:0 0 8px;font:600 20px/1.15 "Cormorant Garamond",serif;color:var(--teal)}
+.firm{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px;align-items:center;font-size:11.5px;color:var(--mute);margin:12px 0}
+.ft{height:6px;border-radius:3px;background:linear-gradient(90deg,#e9d6d2,var(--teal));position:relative}
+.ft i{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff;border:2px solid var(--blushd)}
+.mp{font-weight:600;color:var(--teal)}
+
+.steps{list-style:none;padding:0;margin:6px 0 22px;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:8px 0 10px 50px;border-bottom:1px solid var(--line);font-size:14px;line-height:1.5}
+.steps li::before{content:counter(s);position:absolute;left:0;top:9px;width:32px;height:32px;border-radius:50%;background:var(--teal);color:#fff;font-weight:700;display:grid;place-items:center;font-size:14px}
+.steps b{display:block;color:var(--teal)}
+
+.contact{padding:0}
+.ct-img{position:absolute;left:0;top:0;width:100%;height:290px;object-fit:cover}
+.ct-body{position:absolute;left:52px;right:52px;top:322px}
+.ct-body dl{display:grid;grid-template-columns:170px minmax(0,1fr);margin:0;font-size:14.5px}
+.ct-body dt,.ct-body dd{padding:9px 0;border-bottom:1px solid var(--line);margin:0}
+.ct-body dt{color:var(--teal);font-weight:600}
+
+.revs{display:grid;gap:14px;margin:6px 0 22px}
+.revs blockquote{margin:0;padding:14px 0 14px 40px;border-bottom:1px solid var(--line);position:relative;font-size:15px}
+.revs blockquote::before{content:"\201C";position:absolute;left:0;top:-4px;font:600 56px/1 "Cormorant Garamond",serif;color:var(--blush)}
+.revs cite{display:block;font-style:normal;font-size:12.5px;margin-top:8px}
+.rv-img{width:100%;height:220px;object-fit:cover;border-radius:4px;display:block}
+
+.bk-in{position:absolute;left:52px;right:52px;top:70px;text-align:center}
+.bk-brand{font:600 52px/1 "Cormorant Garamond",serif;color:#fff;margin:0 0 18px!important}
+.bk-line{color:#d5e1df;font-size:16px;margin:0 0 26px!important}
+.bk-c{color:#fff;font-size:15px;margin:0 0 8px!important}
+.back .ph{color:#8e4a41}
+.bk-img{position:absolute;left:0;bottom:0;width:100%;height:46%;object-fit:cover;-webkit-mask-image:linear-gradient(180deg,transparent,#000 35%);mask-image:linear-gradient(180deg,transparent,#000 35%)}
+
+.pimg.sm{height:150px}
+.pimg{display:block;width:100%;height:200px;object-fit:cover;border-radius:4px;margin:6px 0 14px}
+.dv{background:var(--teal);color:#d5e1df}
+.dv h2{color:#fff;font-size:64px}
+.dv .eyebrow{color:#f0bdb4}
+.dv-in{font-size:15.5px;margin-bottom:22px!important}
+.dv .ph{color:#8e4a41}
+.dv-list{list-style:none;margin:0;padding:0}
+.dv-list li{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:14px;align-items:center;padding:7px 0;border-top:1px solid rgba(255,255,255,.16);font-size:13.5px;color:#eef3f2}
+.dv-list img{width:54px;height:40px;object-fit:cover;border-radius:2px}
+.dv-list em{font-style:normal;color:#f0bdb4;font-weight:600}
+.dv .foot{color:#9fb7b4;border-color:rgba(255,255,255,.16)}
+/* all pages grid */
+.grid{position:fixed;inset:0;background:rgba(6,20,23,.96);z-index:20;display:none;flex-direction:column}
+.grid.on{display:flex}
+.gh{display:flex;justify-content:space-between;align-items:center;padding:16px 24px}
+.gh h2{margin:0;font:italic 500 28px/1 "Cormorant Garamond",serif;color:#f1e6dc}
+.gh button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:none;color:#fff;cursor:pointer;display:grid;place-items:center}
+.thumbs{flex:1;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:22px 16px;padding:8px 24px 32px}
+.th{background:none;border:0;padding:0;cursor:pointer;color:#dfe7e6;font:13px Manrope,sans-serif;display:flex;flex-direction:column;align-items:center;gap:8px}
+.th .tf{width:120px;height:160px;position:relative;overflow:hidden;border-radius:2px;box-shadow:0 4px 14px rgba(0,0,0,.4);outline:2px solid transparent}
+.th:hover .tf,.th.cur .tf{outline-color:var(--blush)}
+.th .pg{--s:.2}
+</style>
+
+<div class="top"><i></i>Dream Beds UK · The Bed Collection<i></i></div>
+<div class="stage">
+  <div id="book"><div class="load" id="load">Opening the catalogue…</div>
+<div class="page" data-density="hard">
+<div class="pg cover">
+  <img class="cv-img" src="images/panel-line-wingback-grey.jpg" alt="Panel Line Wingback Bed in silver grey">
+  <div class="cv-shade"></div>
+  <div class="cv-top">Dream Beds UK</div>
+  <div class="cv-text">
+    <p class="cv-kicker">Featuring the Panel Line Wingback Bed</p>
+    <h1>The Bed<br>Collection</h1>
+    <p class="cv-sub">Beds, divans and headboards for every bedroom</p>
+    <p class="cv-ed">Catalogue 2027</p>
+  </div>
+</div></div>
+<div class="page" data-density="soft">
+<div class="pg">
+  <p class="eyebrow">Welcome</p>
+  <h2>Welcome to<br>Dream Beds UK</h2>
+  <p class="lead"><span class="ph">[A short introduction to Dream Beds UK: who you are, how long you&#x27;ve been in business, where you&#x27;re based, and what your customers love about your beds.]</span></p>
+  <p>Inside this catalogue you'll find our featured Panel Line Wingback Bed, our divan collection, the colours we offer, a size guide and everything you need to place an order.</p>
+  <div class="facts">
+    <div><b>Delivery</b><span class="ph">[Areas you deliver to]</span></div>
+    <div><b>Payment</b><span class="ph">[Payment methods]</span></div>
+    <div><b>Order by</b>Facebook message or <span class="ph">[WhatsApp number]</span></div>
+  </div>
+  <img class="wl-img" src="images/detail-footboard-grey.jpg" alt="Close-up of a panelled footboard">
+  <p class="sign"><span class="ph">[Owner&#x27;s name]</span>, Dream Beds UK</p>
+  <div class="foot"><span>Dream Beds UK · Bed Collection</span><span>2</span></div>
+</div></div>
+<div class="page" data-density="soft">
+<div class="pg">
+  <p class="eyebrow">Inside</p>
+  <h2>Contents</h2>
+  <ol class="toc"><li><span>Panel Line Wingback Bed</span><i></i><span>4</span></li><li><span>The divan collection</span><i></i><span>8</span></li><li><span>Colours and fabrics</span><i></i><span>16</span></li><li><span>Size guide</span><i></i><span>17</span></li><li><span>Mattresses</span><i></i><span>18</span></li><li><span>How to order</span><i></i><span>19</span></li><li><span>Contact us</span><i></i><span>20</span></li><li><span>Customer reviews</span><i></i><span>21</span></li></ol>
+  <div class="strip">
+    <img src="images/panel-line-wingback-cream.jpg" alt="">
+    <img src="images/grey-divan-panel-storage.jpg" alt="">
+    <img src="images/blush-divan-line.jpg" alt="">
+  </div>
+  <div class="foot"><span>Dream Beds UK · Bed Collection</span><span>3</span></div>
+</div></div>
+<div class="page" data-density="soft">
+<div class="pg bleed">
+  <img src="images/panel-line-wingback-grey.jpg" alt="Panel Line Wingback Bed in silver grey" style="object-position:30% 50%">
+  <div class="cap"><p>Featured bed</p><h2>Panel Line<br>Wingback Bed</h2><span>Shown in silver grey</span></div>
+</div></div>
+<div class="page" data-density="soft">
+<div class="pg">
+  <p class="eyebrow">Featured bed</p>
+  <h2>Panel Line Wingback Bed</h2>
+  <p class="price">From <span class="ph">[£ price]</span></p>
+  <p>A statement bed with a tall, wing-edged headboard and a matching footboard, both finished in deep vertical channel panels. Fully upholstered in a soft plush fabric, it gives any bedroom a smart, hotel-style look.</p>
+  <ul class="ticks">
+    <li>Tall wingback headboard with vertical panel stitching</li>
+    <li>Matching panelled footboard</li>
+    <li>Fully upholstered frame</li>
+    <li>Storage option: <span class="ph">[yes / no]</span></li>
+  </ul>
+  <table class="tbl"><thead><tr><th>Size</th><th>Price</th></tr></thead><tbody><tr><td>Single</td><td><span class="ph">[£ price]</span></td></tr><tr><td>Small double</td><td><span class="ph">[£ price]</span></td></tr><tr><td>Double</td><td><span class="ph">[£ price]</span></td></tr><tr><td>King</td><td><span class="ph">[£ price]</span></td></tr><tr><td>Super king</td><td><span class="ph">[£ price]</span></td></tr></tbody></table>
+  <p class="note">Sizes offered: <span class="ph">[confirm which sizes are available]</span></p>
+  <div class="foot"><span>Dream Beds UK · Bed Collection</span><span>5</span></div>
+</div></div>
+<div class="page" data-density="soft">
+<div class="pg bleed">
+  <img src="images/panel-line-wingback-cream.jpg" alt="Panel Line Wingback Bed in cream" style="object-position:40% 50%">
+  <div class="cap light"><p>Panel Line Wingback Bed</p><h2>Also in cream</h2><span>Shown in cream with white bedding</span></div>
+</div></div>
+<div class="page" data-density="soft">
+<div class="pg">
+  <p class="eyebrow">Panel Line Wingback Bed</p>
+  <h2>The details</h2>
+  <div class="dets">
+    <figure><img src="images/detail-headboard-grey.jpg" alt="Wingback headboard"><figcaption>Wing-edged headboard</figcaption></figure>
+    <figure><img src="images/detail-footboard-grey.jpg" alt="Panelled footboard in grey"><figcaption>Channel-panelled footboard</figcaption></figure>
+    <figure><img src="images/detail-footboard-cream.jpg" alt="Panelled footboard in cream"><figcaption>Shown in cream</figcaption></figure>
+  </div>
+  <table class="tbl spec"><tbody><tr><td>Overall size</td><td><span class="ph">[W × L × H, per size]</span></td></tr><tr><td>Headboard height</td><td><span class="ph">[cm]</span></td></tr><tr><td>Fabric</td><td><span class="ph">[e.g. plush velvet]</span></td></tr><tr><td>Colours</td><td>Silver grey, cream, <span class="ph">[more colours]</span></td></tr><tr><td>Base</td><td><span class="ph">[slatted / sprung / storage]</span></td></tr><tr><td>Mattress</td><td><span class="ph">[included or sold separately]</span></td></tr><tr><td>Assembly</td><td><span class="ph">[free / paid / self-assembly]</span></td></tr><tr><td>Delivery time</td><td><span class="ph">[number of days]</span></td></tr></tbody></table>
+  <div class="foot"><span>Dream Beds UK · Bed Collection</span><span>7</span></div>
+</div></div>
+<div class="page" data-density="soft">
+<div class="pg dv">
+  <p class="eyebrow">Section two</p>
+  <h2>The divan<br>collection</h2>
+  <p class="dv-in">Classic divan bases with a choice of headboards. Choose your headboard style, colour and storage. <span class="ph">[confirm the options you offer]</span></p>
+  <ol class="dv-list"><li><img src="images/grey-divan-panel-storage.jpg" alt=""><span>Grey divan with panelled headboard and storage drawers</span><em>9</em></li><li><img src="images/grey-divan-panel-tall.jpg" alt=""><span>Grey divan with full-height panelled headboard</span><em>10</em></li><li><img src="images/grey-divan-cube.jpg" alt=""><span>Grey divan with cube-stitched headboard</span><em>11</em></li><li><img src="images/charcoal-divan-cube-storage.jpg" alt=""><span>Charcoal divan with cube headboard and storage</span><em>12</em></li><li><img src="images/blush-divan-line.jpg" alt=""><span>Blush pink divan with line-stitched headboard</span><em>13</em></li><li><img src="images/cream-divan-panel.jpg" alt=""><span>Cream divan with panelled headboard</span><em>14</em></li><li><img src="images/ivory-divan-plain.jpg" alt=""><span>Ivory divan with plain headboard</span><em>15</em></li></ol>
+  <div class="foot"><span>Dream Beds UK · Bed Collection</span><span>8</span></div>
+</div></div>
+<div class="page" data-density="soft">
+<div class="pg prod">
+  <img class="pr-img" src="images/grey-divan-panel-storage.jpg" alt="Grey divan with panelled headboard and storage drawers" style="object-position:50% 62%">
+  <div class="pr-body">
+    <p class="eyebrow">The divan collection</p>
+    <h3><span class="ph">[Bed name]</span></h3>
+    <p class="pr-sub">Grey divan with panelled headboard and storage drawers</p>
+    <p class="pr-desc">A tall headboard with deep vertical panels on a divan base with pull-out drawers built in. Extra storage without using extra floor space.</p>
+    <div class="chips">
+      <div><b>Price</b>From <span class="ph">[£ price]</span></div>
+      <div><b>Sizes</b><span class="ph">[sizes available]</span></div>
+      <div><b>Colours</b>Shown in grey, <span class="ph">[other colours]</span></div>
+    </div>
+  </div>
+  <div class="foot"><span>Dream Beds UK · Bed Collection</span><span>9</span></div>
+</div></div>
+<div class="page" data-density="soft">
+<div class="pg prod">
+  <img class="pr-img" src="images/grey-divan-panel-tall.jpg" alt="Grey divan with full-height panelled headboard" style="object-position:60% 55%">
+  <div class="pr-body">
+    <p class="eyebrow">The divan collection</p>
+    <h3><span class="ph">[Bed name]</span></h3>
+    <p class="pr-sub">Grey divan with full-height panelled headboard</p>
+    <p class="pr-desc">A full-height panelled headboard in a soft brushed fabric on a matching divan base. Shown with a pillow-top mattress.</p>
+    <div class="chips">
+      <div><b>Price</b>From <span class="ph">[£ price]</span></div>
+      <div><b>Sizes</b><span class="ph">[sizes available]</span></div>
+      <div><b>Colours</b>Shown in grey, <span class="ph">[other colours]</span></div>
+    </div>
+  </div>
+  <div class="foot"><span>Dream Beds UK · Bed Collection</span><span>10</span></div>
+</div></div>
+<div class="page" data-density="soft">
+<div class="pg prod">
+  <img class="pr-img" src="images/grey-divan-cube.jpg" alt="Grey divan with cube-stitched headboard" style="object-position:50% 45%">
+  <div class="pr-body">
+    <p class="eyebrow">The divan collection</p>
+    <h3><span class="ph">[Bed name]</span></h3>
+    <p class="pr-sub">Grey divan with cube-stitched headboard</p>
+    <p class="pr-desc">A buttoned, cube-stitched headboard on a classic divan base. Shown with matching grey bedside chests <span class="ph">[sold separately?]</span>.</p>
+    <div class="chips">
+      <div><b>Price</b>From <span class="ph">[£ price]</span></div>
+      <div><b>Sizes</b><span class="ph">[sizes available]</span></div>
+      <div><b>Colours</b>Shown in grey, <span class="ph">[other colours]</span></div>
+    </div>
+  </div>
+  <div class="foot"><span>Dream Beds UK · Bed Collection</span><span>11</span></div>
+</div></div>
+<div class="page" data-density="soft">
+<div class="pg prod">
+  <img class="pr-img" src="images/charcoal-divan-cube-storage.jpg" alt="Charcoal divan with cube headboard and storage" style="object-position:50% 50%">
+  <div class="pr-body">
+    <p class="eyebrow">The divan collection</p>
+    <h3><span class="ph">[Bed name]</span></h3>
+    <p class="pr-sub">Charcoal divan with cube headboard and storage</p>
+    <p class="pr-desc">A deep charcoal cube-stitched headboard on a divan base fitted with drawers. Shown with a quilted mattress.</p>
+    <div class="chips">
+      <div><b>Price</b>From <span class="ph">[£ price]</span></div>
+      <div><b>Sizes</b><span class="ph">[sizes available]</span></div>
+      <div><b>Colours</b>Shown in charcoal, <span class="ph">[other colours]</span></div>
+    </div>
+  </div>
+  <div class="foot"><span>Dream Beds UK · Bed Collection</span><span>12</span></div>
+</div></div>
+<div class="page" data-density="soft">
+<div class="pg prod">
+  <img class="pr-img" src="images/blush-divan-line.jpg" alt="Blush pink divan with line-stitched headboard" style="object-position:50% 50%">
+  <div class="pr-body">
+    <p class="eyebrow">The divan collection</p>
+    <h3><span class="ph">[Bed name]</span></h3>
+    <p class="pr-sub">Blush pink divan with line-stitched headboard</p>
+    <p class="pr-desc">A soft blush divan with a headboard finished in horizontal line stitching. Shown with a tufted mattress.</p>
+    <div class="chips">
+      <div><b>Price</b>From <span class="ph">[£ price]</span></div>
+      <div><b>Sizes</b><span class="ph">[sizes available]</span></div>
+      <div><b>Colours</b>Shown in blush pink, <span class="ph">[other colours]</span></div>
+    </div>
+  </div>
+  <div class="foot"><span>Dream Beds UK · Bed Collection</span><span>13</span></div>
+</div></div>
+<div class="page" data-density="soft">
+<div class="pg prod">
+  <img class="pr-img" src="images/cream-divan-panel.jpg" alt="Cream divan with panelled headboard" style="object-position:35% 55%">
+  <div class="pr-body">
+    <p class="eyebrow">The divan collection</p>
+    <h3><span class="ph">[Bed name]</span></h3>
+    <p class="pr-sub">Cream divan with panelled headboard</p>
+    <p class="pr-desc">A light cream divan with a fluted panel headboard, for a calm and airy bedroom.</p>
+    <div class="chips">
+      <div><b>Price</b>From <span class="ph">[£ price]</span></div>
+      <div><b>Sizes</b><span class="ph">[sizes available]</span></div>
+      <div><b>Colours</b>Shown in cream, <span class="ph">[other colours]</span></div>
+    </div>
+  </div>
+  <div class="foot"><span>Dream Beds UK · Bed Collection</span><span>14</span></div>
+</div></div>
+<div class="page" data-density="soft">
+<div class="pg prod">
+  <img class="pr-img" src="images/ivory-divan-plain.jpg" alt="Ivory divan with plain headboard" style="object-position:50% 0%">
+  <div class="pr-body">
+    <p class="eyebrow">The divan collection</p>
+    <h3><span class="ph">[Bed name]</span></h3>
+    <p class="pr-sub">Ivory divan with plain headboard</p>
+    <p class="pr-desc">A clean, simple headboard and divan in ivory that suits almost any bedroom.</p>
+    <div class="chips">
+      <div><b>Price</b>From <span class="ph">[£ price]</span></div>
+      <div><b>Sizes</b><span class="ph">[sizes available]</span></div>
+      <div><b>Colours</b>Shown in ivory, <span class="ph">[other colours]</span></div>
+    </div>
+  </div>
+  <div class="foot"><span>Dream Beds UK · Bed Collection</span><span>15</span></div>
+</div></div>
+<div class="page" data-density="soft">
+<div class="pg">
+  <p class="eyebrow">Make it yours</p>
+  <h2>Colours and fabrics</h2>
+  <p>The colours shown in this catalogue. Other shades we offer: <span class="ph">[list your other colours]</span></p>
+  <div class="sws"><div class="sw"><i style="background:#a5a6a1"></i><span>Silver grey</span></div><div class="sw"><i style="background:#80838a"></i><span>Grey</span></div><div class="sw"><i style="background:#4f5450"></i><span>Charcoal</span></div><div class="sw"><i style="background:#e4ddcf"></i><span>Cream</span></div><div class="sw"><i style="background:#f0e2cf"></i><span>Ivory</span></div><div class="sw"><i style="background:#c9928b"></i><span>Blush pink</span></div><div class="sw"><i class="empty"></i><span><span class="ph">[colour]</span></span></div><div class="sw"><i class="empty"></i><span><span class="ph">[colour]</span></span></div><div class="sw"><i class="empty"></i><span><span class="ph">[colour]</span></span></div></div>
+  <div class="facts two">
+    <div><b>Fabric types</b><span class="ph">[e.g. plush velvet, crushed velvet, chenille, faux leather]</span></div>
+    <div><b>Fabric samples</b><span class="ph">[Can customers request a sample? How?]</span></div>
+  </div>
+  <p class="note">Colours on screen can look slightly different from the real fabric.</p>
+  <div class="foot"><span>Dream Beds UK · Bed Collection</span><span>16</span></div>
+</div></div>
+<div class="page" data-density="soft">
+<div class="pg">
+  <p class="eyebrow">Find your fit</p>
+  <h2>Size guide</h2>
+  <p>Standard UK mattress sizes, width × length. Bars show width side by side.</p>
+  <div class="bars"><div class="szr"><span class="bn">Small single<em>2'6"</em></span><span class="bt"><i style="width:41.7%"></i></span><span class="bv">75 × 190 cm</span></div><div class="szr"><span class="bn">Single<em>3'</em></span><span class="bt"><i style="width:50.0%"></i></span><span class="bv">90 × 190 cm</span></div><div class="szr"><span class="bn">Small double<em>4'</em></span><span class="bt"><i style="width:66.7%"></i></span><span class="bv">120 × 190 cm</span></div><div class="szr"><span class="bn">Double<em>4'6"</em></span><span class="bt"><i style="width:75.0%"></i></span><span class="bv">135 × 190 cm</span></div><div class="szr"><span class="bn">King<em>5'</em></span><span class="bt"><i style="width:83.3%"></i></span><span class="bv">150 × 200 cm</span></div><div class="szr"><span class="bn">Super king<em>6'</em></span><span class="bt"><i style="width:100.0%"></i></span><span class="bv">180 × 200 cm</span></div></div>
+  <img class="pimg sm" src="images/room-cream-divan.jpg" alt="Cream divan bed in a bedroom">
+  <p class="note">Bed frames are larger than the mattress, especially with a wingback headboard or a footboard. Overall frame sizes: <span class="ph">[add the frame size for each bed and size]</span>. Sizes offered: <span class="ph">[confirm]</span>.</p>
+  <div class="foot"><span>Dream Beds UK · Bed Collection</span><span>17</span></div>
+</div></div>
+<div class="page" data-density="soft">
+<div class="pg">
+  <p class="eyebrow">Complete your bed</p>
+  <h2>Mattresses</h2>
+  <p>Add a mattress to any bed in this catalogue. <span class="ph">[Short line about the mattresses you sell and any bundle deals.]</span></p>
+  <div class="mats"><div class="mat"><h4><span class="ph">[Mattress name]</span></h4><p><span class="ph">[type, e.g. open coil, pocket sprung, memory foam]</span></p>
+<div class="firm"><span>Soft</span><span class="ft"><i></i></span><span>Firm</span></div><p class="mp">From <span class="ph">[£ price]</span></p></div><div class="mat"><h4><span class="ph">[Mattress name]</span></h4><p><span class="ph">[type, e.g. open coil, pocket sprung, memory foam]</span></p>
+<div class="firm"><span>Soft</span><span class="ft"><i></i></span><span>Firm</span></div><p class="mp">From <span class="ph">[£ price]</span></p></div><div class="mat"><h4><span class="ph">[Mattress name]</span></h4><p><span class="ph">[type, e.g. open coil, pocket sprung, memory foam]</span></p>
+<div class="firm"><span>Soft</span><span class="ft"><i></i></span><span>Firm</span></div><p class="mp">From <span class="ph">[£ price]</span></p></div></div>
+  <img class="pimg" src="images/detail-mattress.jpg" alt="Close-up of a tufted mattress">
+  <p class="note"><span class="ph">[Set each firmness marker to match the mattress]</span></p>
+  <div class="foot"><span>Dream Beds UK · Bed Collection</span><span>18</span></div>
+</div></div>
+<div class="page" data-density="soft">
+<div class="pg">
+  <p class="eyebrow">Ordering is simple</p>
+  <h2>How to order</h2>
+  <ol class="steps"><li><b>Choose your bed</b><span>Pick a bed from this catalogue and note its name.</span></li><li><b>Pick size and colour</b><span>Check the size guide and choose your colour.</span></li><li><b>Add extras</b><span>Mattress, storage drawers or bedside chests.</span></li><li><b>Message us</b><span>Send the bed name, size and colour on Facebook or WhatsApp <span class="ph">[number]</span>. We'll confirm the price and delivery date.</span></li></ol>
+  <table class="tbl spec"><tbody><tr><td>Delivery areas</td><td><span class="ph">[areas covered]</span></td></tr><tr><td>Delivery cost</td><td><span class="ph">[free / £ amount]</span></td></tr><tr><td>Delivery time</td><td><span class="ph">[number of days]</span></td></tr><tr><td>Assembly</td><td><span class="ph">[free / paid / not included]</span></td></tr><tr><td>Payment</td><td><span class="ph">[cash, card, bank transfer…]</span></td></tr><tr><td>Deposit</td><td><span class="ph">[amount or none]</span></td></tr><tr><td>Guarantee</td><td><span class="ph">[e.g. 12-month frame guarantee]</span></td></tr><tr><td>Returns</td><td><span class="ph">[returns policy]</span></td></tr></tbody></table>
+  <div class="foot"><span>Dream Beds UK · Bed Collection</span><span>19</span></div>
+</div></div>
+<div class="page" data-density="soft">
+<div class="pg contact">
+  <img class="ct-img" src="images/panel-line-wingback-cream.jpg" alt="" style="object-position:30% 30%">
+  <div class="ct-body">
+    <p class="eyebrow">Get in touch</p>
+    <h2>Contact us</h2>
+    <dl>
+      <dt>Facebook</dt><dd>Dream Beds UK<br><span class="ph">[facebook.com/your-page-link]</span></dd>
+      <dt>Phone / WhatsApp</dt><dd><span class="ph">[phone number]</span></dd>
+      <dt>Email</dt><dd><span class="ph">[email address]</span></dd>
+      <dt>Showroom / collection</dt><dd><span class="ph">[address or areas served]</span></dd>
+      <dt>Opening hours</dt><dd><span class="ph">[days and times]</span></dd>
+    </dl>
+  </div>
+  <div class="foot"><span>Dream Beds UK · Bed Collection</span><span>20</span></div>
+</div></div>
+<div class="page" data-density="soft">
+<div class="pg">
+  <p class="eyebrow">Happy customers</p>
+  <h2>What our customers say</h2>
+  <div class="revs"><blockquote><span class="ph">[Add a real customer review here]</span><cite><span class="ph">[Customer name, town]</span></cite></blockquote><blockquote><span class="ph">[Add a real customer review here]</span><cite><span class="ph">[Customer name, town]</span></cite></blockquote><blockquote><span class="ph">[Add a real customer review here]</span><cite><span class="ph">[Customer name, town]</span></cite></blockquote></div>
+  <img class="rv-img" src="images/grey-divan-cube.jpg" alt="" style="object-position:50% 40%">
+  <div class="foot"><span>Dream Beds UK · Bed Collection</span><span>21</span></div>
+</div></div>
+<div class="page" data-density="hard">
+<div class="pg back">
+  <div class="bk-in">
+    <p class="bk-brand">Dream Beds UK</p>
+    <p class="bk-line">Message us on Facebook to order<br>or ask about any bed in this catalogue.</p>
+    <p class="bk-c">Facebook: Dream Beds UK</p>
+    <p class="bk-c">WhatsApp: <span class="ph">[number]</span></p>
+    <p class="bk-c"><span class="ph">[Website or email]</span></p>
+  </div>
+  <img class="bk-img" src="images/panel-line-wingback-grey.jpg" alt="" style="object-position:50% 70%">
+</div></div>
+  </div>
+</div>
+<button class="nav" id="prev" aria-label="Previous page"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+<button class="nav" id="next" aria-label="Next page"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
+<div class="bar" role="toolbar" aria-label="Flipbook controls">
+  <button id="first" aria-label="First page"><svg viewBox="0 0 24 24"><path d="M17 18l-6-6 6-6M7 6v12"/></svg></button>
+  <button id="prev2" aria-label="Previous page"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+  <span id="count">Page <b>1</b> of 22</span>
+  <button id="next2" aria-label="Next page"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
+  <span class="sep"></span>
+  <button id="all" aria-label="All pages"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg></button>
+  <button id="fs" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+</div>
+<div class="grid" id="grid" role="dialog" aria-label="All pages">
+  <div class="gh"><h2>All pages</h2><button id="close" aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="thumbs" id="thumbs"></div>
+</div>
+
+<script src="page-flip.browser.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const book = $('book');
+  const pages = [...book.querySelectorAll('.page')];
+  const N = pages.length;
+
+  // thumbnails, cloned before the flipbook takes over the pages
+  $('thumbs').innerHTML = pages.map((p, i) => `<button class="th" data-i="${i}"><span class="tf">${p.innerHTML}</span>Page ${i + 1}</button>`).join('');
+
+  const pf = new St.PageFlip(book, {
+    width: 600, height: 800, size: 'stretch', minWidth: 260, maxWidth: 900, minHeight: 340, maxHeight: 1200,
+    showCover: true, maxShadowOpacity: 0.45, mobileScrollSupport: false, autoSize: false, flippingTime: 900
+  });
+  pf.loadFromHTML(pages);
+  $('load').remove();
+
+  const scale = () => {
+    const w = pf.getBoundsRect()?.pageWidth || 600;
+    book.style.setProperty('--s', (w / 600).toFixed(4));
+  };
+  const count = () => {
+    const i = pf.getCurrentPageIndex();
+    const single = pf.getOrientation() === 'portrait' || i === 0 || i === N - 1;
+    $('count').innerHTML = single ? `Page <b>${i + 1}</b> of ${N}` : `Pages <b>${i + 1}–${i + 2}</b> of ${N}`;
+    const atStart = i === 0, atEnd = i >= N - (single ? 1 : 2);
+    $('prev').disabled = $('prev2').disabled = $('first').disabled = atStart;
+    $('next').disabled = $('next2').disabled = atEnd;
+    document.querySelectorAll('.th').forEach(t => t.classList.toggle('cur', +t.dataset.i === i || (!single && +t.dataset.i === i + 1)));
+  };
+  pf.on('flip', count);
+  pf.on('changeOrientation', () => { scale(); count(); });
+  pf.on('update', scale);
+  window.addEventListener('resize', () => { pf.update(); scale(); count(); });
+  scale(); count();
+
+  const next = () => pf.flipNext(), prev = () => pf.flipPrev();
+  $('next').onclick = $('next2').onclick = next;
+  $('prev').onclick = $('prev2').onclick = prev;
+  $('first').onclick = () => pf.flip(0);
+  document.addEventListener('keydown', e => {
+    if ($('grid').classList.contains('on')) { if (e.key === 'Escape') $('grid').classList.remove('on'); return; }
+    if (e.key === 'ArrowRight') next();
+    if (e.key === 'ArrowLeft') prev();
+    if (e.key === 'Home') pf.flip(0);
+  });
+  $('all').onclick = () => { $('grid').classList.add('on'); $('close').focus(); };
+  $('close').onclick = () => $('grid').classList.remove('on');
+  $('thumbs').onclick = e => {
+    const t = e.target.closest('.th'); if (!t) return;
+    $('grid').classList.remove('on');
+    pf.turnToPage(+t.dataset.i); count();
+  };
+  $('fs').onclick = async () => {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await document.documentElement.requestFullscreen();
+    } catch (err) { $('fs').disabled = true; }
+  };
+}
+</script>
+</body>
+</html>
